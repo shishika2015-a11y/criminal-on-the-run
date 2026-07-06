@@ -1,0 +1,112 @@
+{% if game_state.dog_step == "target" 
+      and game_state.dog_player == session_id %}
+
+<div class="overlay">
+
+    <h1>誰を調べますか？</h1>
+    <p>さーて！誰だワン！</p>
+
+    {% for player_id in players %}
+
+        {% if player_id != session_id %}
+            <a href="/dog_cards?target={{player_id}}">
+                <button>
+                    {{players[player_id]["name"]}}
+                </button>
+            </a>
+        {% endif %}
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if game_state.dog_step == "select" 
+      and game_state.dog_player == session_id %}
+    
+<div class="overlay">
+
+    <h1>どのカードが犯人だワン?</h1>
+
+    <div class="hand">
+
+    {% for i in range(players[game_state.dog_target]["cards"]|length) %}
+
+        <a href="/dog_guess?card_index={{ i }}">
+           <img src="/static/cards/裏.png"
+                width="120"
+                class="card clickable">
+       </a>
+
+    {% endfor %}
+
+    </div>
+</div>
+
+{% endif %}    
+    
+{% if game_state.dog_step =="target"
+      and game_state.dog_player != session_id %}
+
+<div class="overlay">
+
+    <h2>🐶 犬カード</h2>
+
+    <p>
+        {{ players[game_state.dog_player].name }}
+        さんが捜索中だワン！
+    </p>
+
+</div>
+
+{% endif %}
+
+{% if game_state.dog_step == "select"
+      and game_state.dog_player != session_id %}
+
+<div class="overlay">
+
+    <h2>🐶 犬カード</h2>
+
+    <p>
+        {{ players[game_state.dog_player].name }}
+        さんが
+        {% if game_state.dog_target in players %}
+            {{ players[game_state.dog_target].name }}
+        {% else %}
+            ???（対象なし）
+        {% endif %}
+        を嗅ぎまわってるだワン！
+    </p>
+
+</div>
+
+{% endif %}
+
+{% if game_state.dog_step == "result"
+      and game_state.dog_player == session_id %}
+
+<div class="overlay">
+
+    <h2>犬の結果</h2>
+
+    <p>{{ game_state.dog_result }}</p>
+
+    <a href="/dog_finish">
+        <button>残念だワ～ン!</button>
+    </a>
+</div>
+
+{% endif %}
+
+{% if game_state.dog_step == "result"
+      and game_state.dog_player != session_id %}
+
+<div class="overlay">
+
+    <h2>犬の結果</h2>
+
+    <p>{{ game_state.dog_result }}</p>
+
+</div>
+
+{% endif %}
+

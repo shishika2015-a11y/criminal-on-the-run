@@ -1,0 +1,61 @@
+{% if game_state.boy_step == "active"
+      and game_state.boy_player == session_id %}
+
+<div class="overlay">
+<h1>みなさん目を閉じてください</h1>
+
+    <p>犯人だけ目を開けてください</p>
+
+    <a href="/boy_reveal">
+        <button>犯人は誰？👀</button>
+    </a>
+</div>
+
+{% endif %}
+
+{% if game_state.boy_step == "active"
+      and game_state.boy_player != session_id %}
+   
+<div class="overlay"> 
+<h1>みなさん目を閉じてください</h1> 
+    <div class="shake">
+        <p>どきどき</p>   
+    </div>     
+</div>
+
+{% endif %}
+
+{% if game_state.boy_step == "reveal"
+      and game_state.boy_player == session_id %}
+
+<div class="overlay"> 
+<p>犯人カードを持っている人だけ目を開けてください</p>
+
+<p>
+    目を開けた人は、
+    {% if game_state.boy_target in players %}
+        {{ players[game_state.boy_target].name }}
+    {% else %}
+        ???（不明）
+    {% endif %}
+    です
+</p>
+
+<a href="/boy_finish">
+    <button>犯人は、あなただったのですね👀</button>
+</a>
+</div>
+{% endif %}
+
+{% if game_state.boy_step == "reveal"
+      and game_state.boy_player != session_id %}
+   
+<div class="overlay"> 
+<p>犯人カードを持っている人だけ目を開けてください</p> 
+    <div class="shake">
+        <p>どきどき</p> 
+        <p>うーん。誰が犯人かな？</p>   
+    </div>     
+</div>
+
+{% endif %}

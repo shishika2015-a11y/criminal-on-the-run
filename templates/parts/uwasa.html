@@ -1,0 +1,39 @@
+{% if game_state.uwasa_active %}
+
+<div class="overlay">
+
+    <h2>うわさ発動中</h2>
+
+    {% set step = game_state.uwasa_step %}
+    {% set current_player_id = game_state.uwasa_order[step] %}
+    {% set from_player_id = game_state.uwasa_from[current_player_id] %}
+
+    <h3>
+        {{ players[current_player_id].name }} さんの番です
+    </h3>
+
+    {% if session_id == current_player_id %}
+
+        <p>{{ players[from_player_id].name }} さんから1枚選んでください</p>
+
+        <div class="hand">
+        {% for card in players[from_player_id].cards %}
+
+            <a href="/uwasa_take?card_index={{ loop.index0 }}">
+                <img src="/static/cards/裏.png" width="120">
+            </a>
+
+        {% endfor %}
+        </div>
+
+    {% else %}
+
+    
+        <p>他のプレイヤーは待機してください</p>
+        <meta http-equiv="refresh" content="2">
+
+    {% endif %}
+
+</div>
+
+{% endif %}

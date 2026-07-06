@@ -1,0 +1,21 @@
+{% if game_state.info_operation_step == "active" %}
+<div class="overlay">
+    {% if session_id in game_state.info_operation_selected %}
+        <h2>選択。待機中．．．</h2>
+    {% else %}
+        <h2>情報操作:こっそり渡すカードを１枚選んでください</h2>
+
+    <div class="hand">
+        {% for card in player.cards %}
+
+        <a href="/info_operation_pick?card_index={{ loop.index0 }}">
+            <button>
+                <img src="{{ card_img[card] }}" width="120">
+            </button>
+        </a>
+
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endif %}
