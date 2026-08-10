@@ -1,0 +1,61 @@
+{% if game_state.boy_step == "active"
+      and game_state.boy_player == session_id %}
+
+<div class="overlay">
+<h1>みなさん超能力で逃亡犯を探します</h1>
+
+    <p>謎ハテナ！ッハ、ッハ！エイ！</p>
+
+    <a href="/boy_reveal">
+        <button>逃亡犯が見えました👀</button>
+    </a>
+</div>
+
+{% endif %}
+
+{% if game_state.boy_step == "active"
+      and game_state.boy_player != session_id %}
+   
+<div class="overlay"> 
+<h1>みなさん超能力で逃亡犯を探します</h1> 
+    <div class="shake">
+        <p>どきどき</p>   
+    </div>     
+</div>
+
+{% endif %}
+
+{% if game_state.boy_step == "reveal"
+      and game_state.boy_player == session_id %}
+
+<div class="overlay"> 
+<p>水晶の中に逃亡犯が現れました</p>
+
+<p>
+    現れた人は、
+    {% if game_state.boy_target in players %}
+        {{ players[game_state.boy_target].name }}
+    {% else %}
+        ???（不明）
+    {% endif %}
+    です
+</p>
+
+<a href="/boy_finish">
+    <button>逃亡犯は、あなただったのですね👀</button>
+</a>
+</div>
+{% endif %}
+
+{% if game_state.boy_step == "reveal"
+      and game_state.boy_player != session_id %}
+   
+<div class="overlay"> 
+<p>水晶の中に逃亡犯が現れました</p> 
+    <div class="shake">
+        <p>どきどき</p> 
+        <p>うーん。誰が逃亡犯かな？</p>   
+    </div>     
+</div>
+
+{% endif %}

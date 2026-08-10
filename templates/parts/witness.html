@@ -1,0 +1,56 @@
+{% if game_state.witness_step == "target"
+      and game_state.witness_from == session_id %}
+
+<div class="overlay">
+
+<h2>👀誰のカードを目撃しましたか？</h2>
+
+{% for player_id in players %}
+
+    {% if player_id != session_id %}
+
+    <a href="/witness_card?target={{ player_id }}">
+        <button>{{ players[player_id]["name"] }}</button>
+    </a>
+
+    {% endif %}
+
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+{% if game_state.witness_step == "show"
+      and game_state.witness_from == session_id %}
+
+<div class="overlay">
+
+<h2>👀 {{ players[game_state.witness_target]["name"] }} さんのカード</h2>
+
+<div class="hand">
+
+{% for card in players[game_state.witness_target]["cards"] %}
+
+<img src="{{ card_img[card] }}" class="card">
+
+{% endfor %}
+
+</div>
+
+<a href="/witness_finish">
+    <button>OK</button>
+</a>
+
+</div>
+
+{% endif %}
+
+{% if game_state.witness_step 
+      and game_state.witness_from != session_id %}
+
+<h2>目撃情報が寄せられました</h2>
+<p>{{ players[game_state.witness_from]["name"] }} さんが目撃情報を整理してます。</p>
+<p>しばらくお待ちください。</p>
+
+{% endif %}
