@@ -33,15 +33,14 @@ body.winner{
 /* ==========================
    カード
 ========================== */
-
-.card{
-    width:120px;
-    height:auto;
-
-    border-radius:10px;
-    box-shadow:0 4px 8px rgba(0,0,0,0.3);
+.card {
+    width: 120px !important;
+    max-width: 120px !important;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
     transition: transform 0.15s;
-    color:white !important;
+    color: white !important;
 }
 
 @media (max-width:768px){
