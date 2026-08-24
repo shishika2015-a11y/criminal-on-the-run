@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ターン順</title>
+
+    <style>
+        .player {
+            font-size: 22px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .arrow {
+            display: flex;
+            justify-content: center;
+            margin-top: 5px;
+            margin-bottom: 5px;
+        }
+
+        .arrow button {
+            font-size: 20px;
+            padding: 5px 15px;
+        }
+
+        .confirm {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .confirm button{
+            font-size: 18px;
+            padding: 8px 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>ターン順を決めてください</h1>
+
+<p>「→」を押すと、その人が一つ下に移動します。</p>
+
+
+{% for pid in turn_order %}
+
+    <div class="player">
+
+        {{ loop.index }}. {{ players[pid]["name"] }}
+
+    </div>
+
+    {% if not loop.last %}
+
+        <div class="arrow">
+
+            <a href="/move_down/{{ loop.index0 }}">
+                <button>⇅</button>
+            </a>
+
+        </div>
+
+    {% endif %}
+
+{% endfor %}
+
+
+<div class="confirm">
+
+    <a href="/confirm_turn_order">
+        <button>ターン順を決定</button>
+    </a>
+
+</div>
+
+<script>
+    setInterval(function() {
+        location.reload();
+    }, 1000);
+</script>
+
+</body>
+</html>

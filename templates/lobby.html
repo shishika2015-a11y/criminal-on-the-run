@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="5">
+    <meta name="viewport" content="width=device-width, inisial-scale=1.0">
+    <title>ロビー</title>
+</head>
+
+<body>
+
+<h1>ロビー</h1>
+
+<p>あなた:{{player_name}}</p>
+
+<!--ゲーム開始前だけ表示-->
+{% if game_state.start_step != "confirmed" %}
+<a href="/leave_game">
+    <button>
+        ゲームから退出する
+    </button>
+</a>
+{% endif %}
+
+<h2>参加者一覧</h2>
+
+{% for p in players %}
+    {{p["name"]}}<br>
+{% endfor %}
+
+<p>現在{{player_count}}人</p>
+
+<!--３人以上かつゲーム開始前なら表示-->
+{% if player_count >= 3 and game_state.start_step != "confirmed" %}
+
+<h2>
+    {{ players|length }}人の参加者でゲームを開始しますか？
+</h2>
+
+<form action="/confirm_start" method="get">
+    <button type="submit">
+        ゲームを開始する
+    </button>
+</form>
+
+{% endif %}
+
+{% if game_state.start_step == "confirmed" %}
+
+<h2>ターン順を決めてください</h2>
+{% if game_state.start_step != "choice" %}
+<a href="/turn_order_random">
+    <button>🎲 ランダム</button>
+</a>
+{% endif %}
+<a href="/turn_order_manual">
+    <button>👆 自分で決める</button>
+</a>
+{% endif %}
+
+</body>
+</html>
